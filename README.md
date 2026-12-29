@@ -16,25 +16,26 @@ It does not promise fast or guaranteed income.
 
 - `index.html` — the landing page
 - `styles.css` — all page styling
-- `config.js` — connect the email provider here
-- `script.js` — form validation and submission
-- `thank-you.html` — page visitors see after a successful signup
+- `config.js` — connect the Kit form here
+- `script.js` — form validation and submission to Kit
+- `kit-setup.md` — exact Kit form name, incentive email copy, and connection steps
+- `thank-you.html` — thank-you page for Kit's after-signup redirect
 
 No build step or framework is required. Open `index.html` in a browser to preview it.
 
-## Before publishing: connect email collection
+## Before publishing: connect Kit
 
-The form is intentionally in **preview mode** until a real email provider is connected. It will not pretend to collect an address.
+Olivia uses **Kit** for email. The form is intentionally in **preview mode** until her real Kit form is connected. It will not pretend to collect an address.
 
-To connect it:
+Follow `kit-setup.md` for the exact form name and incentive email copy. In short:
 
-1. Create the form or landing-page opt-in in your email provider, such as Kit, MailerLite, or Systeme.io.
-2. Copy that provider's form endpoint URL.
-3. Open `config.js` and paste the endpoint into `formEndpoint`.
-4. Set the provider's welcome email to deliver the **First $100 From Home Starter Kit PDF**.
-5. Test the live form with your own email address and confirm the PDF arrives.
+1. In Kit, create an inline form named **DSG — First $100 From Home Starter Kit** with required first name and email fields.
+2. Set its incentive email to deliver the **First $100 From Home Starter Kit PDF** as a direct file download.
+3. Open the form's **Embed > HTML** code and copy the form `action` URL (`https://app.kit.com/forms/.../subscriptions`).
+4. Paste that URL into `kitFormAction` in `config.js`. The page already sends Kit's field names: `email_address` and `fields[first_name]`.
+5. Test the live form with your own email address, confirm the incentive email arrives, and check the PDF downloads.
 
-If your provider gives you a full HTML embed code instead of an endpoint, replace the `<form class="lead-form">` block in `index.html` with that embed code and style it to match.
+Never put a Kit API key in this public repository. The form action URL is public by design; an API key is not.
 
 ## Publish with GitHub Pages
 

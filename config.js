@@ -1,15 +1,19 @@
-// Connect your email provider here before publishing this page.
+// Kit (formerly ConvertKit) connection for this landing page.
 //
-// Option 1: Paste your provider's form endpoint below. The page will POST
-// first_name and email to that endpoint, then send the visitor to thank-you.html.
+// Paste the action URL from your Kit form's HTML embed code below.
+// It looks like: https://app.kit.com/forms/1234567/subscriptions
 //
-// Examples of providers you can connect: Kit, MailerLite, ConvertKit,
-// Systeme.io, or any form service that accepts a POST request.
+// To find it in Kit: Grow > Landing Pages & Forms > your form > Embed > HTML,
+// then copy the form's action value.
 //
-// IMPORTANT: Keep formEndpoint empty until the real endpoint is ready.
-// With an empty endpoint, the form stays in preview mode and does not
-// pretend to collect an email address.
+// The page already uses Kit's field names:
+// - email_address
+// - fields[first_name]
+//
+// IMPORTANT: Keep kitFormAction empty until the real Kit form is ready.
+// With an empty value, the form stays in preview mode and does not
+// pretend to collect an email address. Never put a Kit API key in this
+// public repository.
 window.LEAD_MAGNET_CONFIG = {
-  formEndpoint: "",
-  successUrl: "thank-you.html"
+  kitFormAction: ""
 };
